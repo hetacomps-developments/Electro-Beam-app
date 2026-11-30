@@ -142,27 +142,32 @@
     }
     
   </style>
-  <style>
-    /* Mobile portrait: present the game in a landscape-shaped viewport.
-       Desktop and actual landscape orientation retain the original layout. */
-    @media screen and (max-width: 900px) and (orientation: portrait) {
-      #app, #loading, #error, #launch {
-        position: fixed !important;
-        width: 100vh !important;
-        height: 100vw !important;
-        top: 0 !important;
-        left: 0 !important;
-        transform: rotate(90deg) translateY(-100%);
-        transform-origin: top left;
-      }
-      .sc-canvas {
-        max-width: 100% !important;
-        max-height: 100% !important;
-      }
-    }
-  </style>
   <meta name="theme-color" content="#000000">
   
+<style id="mobile-portrait-fit">
+/* Mobile portrait: fit the complete Scratch stage without cropping or rotating. */
+@media (max-width: 768px) and (orientation: portrait) {
+  html, body, #app {
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+  }
+  #app {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #app canvas, canvas.sc-canvas, .sc-canvas {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+    object-fit: contain !important;
+  }
+}
+</style>
 </head>
 <body>
   <div id="app"></div>
